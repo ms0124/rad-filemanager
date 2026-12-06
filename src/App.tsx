@@ -14,9 +14,8 @@ const App: FunctionComponent = () => {
       ></div> */}
       <Row cssModule={getBs()}>
         <FileManagerReact
-          clientId='22d3be94bf4311b91a4480fe933e12'
-          accessToken='
-9263689434-1e78300e304b412a99f930e98F51d6e3.XzIwMjYxMQ'
+          clientId='17959574q2f0347718971594ccd86f3f4'
+          accessToken='151626219-3d53314fe78143bea39ac2d1061e2bE8.XzIwMjY5'
           permissions={['full']}
           isSandbox={true}
           // permissions={[

@@ -129,7 +129,15 @@ const FileManagerReact = ({ ...props }: Props) => {
   return (
     <Context.Provider value={defaultValues}>
       <QueryClientProvider client={queryClient}>
-        <ToastContainer position='bottom-left' style={{ zIndex: 200000 }} rtl />
+        {typeof document !== 'undefined' &&
+          ReactDOM.createPortal(
+            <ToastContainer
+              position='bottom-left'
+              style={{ zIndex: 200000 }}
+              rtl
+            />,
+            document.body
+          )}
         <WithAxios>
           <App />
         </WithAxios>
