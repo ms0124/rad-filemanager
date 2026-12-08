@@ -10,8 +10,9 @@ import folder from './folder.png';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGlobe, faKey } from '@fortawesome/free-solid-svg-icons';
 import MenuTools from '../../utils/MenuTools/';
-import { formatBytes, getThumbnailUrl, brifStr } from '../../utils/index';
+import { formatBytes, getThumbnailUrl, brifStr, isStreamed } from '../../utils/index';
 import { RightClick } from '../../utils';
+import { IconStream } from '../../utils/icons';
 import { TabTypes, FolderTypes } from '../../config/types';
 import { Context } from '../../store/index';
 import { getBs, getViewport } from '../../utils/index';
@@ -238,8 +239,8 @@ const Column: React.FunctionComponent<IProps> = ({
                     // if multi select is enable ==> prevent one select work
                     isDoubleClick.current = false;
 
-                    const intervalId = setTimeout(()=>{
-                    if(isDoubleClick.current == false){
+                    const intervalId = setTimeout(() => {
+                      if (isDoubleClick.current == false) {
                         clearInterval(intervalId);
                         handleSelectItem(item, isShowCheckbox);
                       }
@@ -251,8 +252,9 @@ const Column: React.FunctionComponent<IProps> = ({
                       setSearchText('');
                     }
                     if (currentTab == TabTypes.ArchiveList) return;
-
-                    item?.extension ? null : setHash(item?.hash);
+                    item?.type == 'application/vnd.podspace.folder'
+                      ? setHash(item?.hash)
+                      : null;
                   }}
                   className={styles['col']}
                   role='butotn'
@@ -287,7 +289,9 @@ const Column: React.FunctionComponent<IProps> = ({
                           isFirstCol={index % colCount === 0 ? true : false}
                           item={item}
                           tabType={currentTab}
-                          allFiles={pages.flatMap(page => page?.result?.list || page?.result || [])}
+                          allFiles={pages.flatMap(
+                            (page) => page?.result?.list || page?.result || []
+                          )}
                           ref={(ref) => {
                             const currentIndex = pageIndex * PAGE_SIZE + index;
                             return (contextMenuRef.current[currentIndex] = ref);
@@ -319,6 +323,12 @@ const Column: React.FunctionComponent<IProps> = ({
                         <FontAwesomeIcon
                           className={styles['col__icon-access']}
                           icon={faKey}
+                        />
+                      )}
+                      {isStreamed(item) && (
+                        <IconStream
+                          color='#6184ff'
+                          style={{ width: '16px', height: '16px' }}
                         />
                       )}
                     </div>
