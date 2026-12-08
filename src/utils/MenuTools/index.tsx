@@ -444,17 +444,13 @@ const MenuTools = forwardRef<any, IProps>(
                   />
                 </CheckPermissions>
                 {isStreamable && (
-                  <CheckPermissions
-                    permissions={['drives_stream_offline_prepare']}
-                  >
+                  <CheckPermissions permissions={['stream_offline_prepare']}>
                     <DropdownItem cssModule={getBs()} divider />
                     <MenuItem
                       clickHandler={() => clickHandler(OperationTypes.Stream)}
                       title='استریم'
                       icon={
-                        <IconStream
-                          style={{ width: '18px', height: '16px' }}
-                        />
+                        <IconStream style={{ width: '18px', height: '16px' }} />
                       }
                       enTitle='Stream'
                     />
