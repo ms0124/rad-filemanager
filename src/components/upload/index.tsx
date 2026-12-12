@@ -79,8 +79,7 @@ const Upload = () => {
           <DropdownMenu
             right
             end={true}
-            container='body'
-            className={styles['dropdown-menu']}
+                      className={styles['dropdown-menu']}
             cssModule={getBs()}
           >
             <CheckPermissions permissions={['upload_link']}>
