@@ -42,6 +42,28 @@
     margin-left: 15px;
   }
 
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 40px;
+  }
+
+  &__filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background-color: #fff;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    color: $color-gray;
+    cursor: pointer;
+  }
+
   &__tab-item {
     cursor: pointer;
     border-color: transparent !important;
@@ -96,6 +118,11 @@
     margin-right: 0;
     margin-left: 0;
     row-gap: 8px;
+  }
+
+  .nav-wrapper__toolbar {
+    flex: 1 1 200px;
+    min-width: 0;
   }
 
   .nav-wrapper__tools {

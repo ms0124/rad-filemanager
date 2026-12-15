@@ -1,11 +1,16 @@
 .search-wrapper {
-  width: auto;
-  height: auto;
+  // the design fixes the field at 636px on desktop while bootstrap's
+  // .input-group is width:100%, so the width needs the override
+  width: 636px !important;
+  height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
   margin-right: auto;
   margin-left: auto;
-  border: 1px solid #e1e1e1;
-  border-radius: 8px;
-  transform: translateY(-2px);
+  background-color: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
   &:focus-within{
     outline: 0;
     box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.377);
@@ -15,26 +20,35 @@
     outline: none !important;
   }
   &__icon {
-    background-color: white !important;
-    // border-left: 1px solid white;
-    border-bottom-left-radius: 0;
-    border-top-left-radius: 0;
-    border-top-right-radius: 8px !important;
-    border-bottom-right-radius: 8px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background-color: transparent !important;
     border: none !important;
+    border-radius: 0 !important;
     color: #e1e1e1 !important;
+    svg {
+      width: 24px;
+      height: 24px;
+    }
   }
   &__input {
+    flex: 1 1 auto;
     border: none !important;
-    border-bottom-right-radius: 0;
-    border-top-right-radius: 0;
-    border-bottom-left-radius: 8px !important;
-    border-top-left-radius: 8px !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
-    width: 270px !important;
-    height: 39px;
+    background-color: transparent;
+    width: auto !important;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    font-size: 14px;
     &::placeholder{
       color: #e1e1e1 !important;
+      font-size: 14px;
     }
     &:focus{
       border: none !important;
@@ -46,17 +60,18 @@
 //*****************************************
 //***** Responsive: tablet & mobile *******
 //*****************************************
-// Desktop keeps the 270px input. Below the lg breakpoint the group has to be
-// able to shrink (min-width: 0) and the input has to give up its fixed width,
-// otherwise the header row spills sideways out of the component and the tools
-// end up off-screen.
-// `!important` is required here: the group carries an inline width:'auto' and
-// the input a hard `width: 270px !important` in the base rule above.
+// Desktop keeps the 636px field. Below the lg breakpoint the group has to be
+// able to shrink (min-width: 0) and has to give up the fixed width, otherwise
+// the header row spills sideways out of the component and the tools end up
+// off-screen.
+// `!important` is required here because the base rule above fixes the group at
+// 636px !important.
 // Without this the group's min-content width (~312px) plus the tools group
 // cannot fit a phone header row, and the row spills out of the component.
 @media (max-width: 991.98px) {
   .search-wrapper {
     flex: 1 1 200px;
+    width: auto !important;
     min-width: 0;
     margin-right: 0;
     margin-left: 0;

@@ -10,6 +10,8 @@ import React, {
 } from 'react';
 import { Nav, NavItem, NavLink, TabContent, TabPane } from 'reactstrap';
 import classNames from 'classnames';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faSlidersH } from '@fortawesome/free-solid-svg-icons';
 
 import { getBs } from '../../utils/index';
 import Search from '../Search/index';
@@ -134,7 +136,21 @@ const Tab: FunctionComponent<Props> = () => {
           className={classNames(styles['nav-wrapper__container'])}
           cssModule={getBs()}
         >
-          <Search />
+          <span
+            className={classNames(
+              utilsStyles['d-flex'],
+              styles['nav-wrapper__toolbar']
+            )}
+          >
+            <Search />
+            <button
+              type='button'
+              className={styles['nav-wrapper__filter-button']}
+              aria-label='فیلتر'
+            >
+              <FontAwesomeIcon icon={faSlidersH} />
+            </button>
+          </span>
           <span
             className={classNames(
               utilsStyles['d-flex'],

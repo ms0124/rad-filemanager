@@ -19,9 +19,6 @@ const Search: FunctionComponent<Props> = () => {
       <InputGroup
         className={styles['search-wrapper']}
         cssModule={getBs()}
-        style={{
-          width: 'auto'
-        }}
       >
         <InputGroupText
           cssModule={getBs()}
