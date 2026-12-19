@@ -100,7 +100,7 @@ div[role='dialog'] {
   position: fixed !important;
   bottom: 20px;
   left: 20px;
-  z-index: 9999;
+  z-index: 2;
   margin-bottom: 0px !important;
   &__collapse {
     max-height: 150px;
