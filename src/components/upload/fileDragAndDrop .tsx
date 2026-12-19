@@ -1,5 +1,6 @@
 import styles from './style.module.scss';
 import utilStyles from '../../sass/style.module.scss';
+import { createPortal } from 'react-dom';
 
 import React, {
   FunctionComponent,
@@ -626,145 +627,151 @@ const FilesDragAndDrop: FunctionComponent<Props> = ({
           </ModalBody>
         }
       </Modal>
-      {showCollapse && (
-        <Card cssModule={getBs()} className={styles['upload-notification']}>
-          <CardHeader
-            cssModule={getBs()}
-            className={styles['upload-notification__header']}
-          >
-            <span id='test' className={styles['upload-notification__title']}>
-              در حال بارگذاری {Object.keys(fileListRef.current).length} فایل
-            </span>
+         {showCollapse &&
+        createPortal(
+          <Card cssModule={getBs()} className={styles['upload-notification']}>
+            <CardHeader
+              cssModule={getBs()}
+              className={styles['upload-notification__header']}
+            >
+              <span id='test' className={styles['upload-notification__title']}>
+                در حال بارگذاری {Object.keys(fileListRef.current).length} فایل
+              </span>
 
-            {isOpenCollapse ? (
+              {isOpenCollapse ? (
+                <FontAwesomeIcon
+                  icon={faChevronUp}
+                  className={styles['upload-notification__chevron']}
+                  role='button'
+                  onClick={handleToggleIsOpenCollapse}
+                />
+              ) : (
+                <FontAwesomeIcon
+                  icon={faChevronDown}
+                  className={styles['upload-notification__chevron']}
+                  role='button'
+                  onClick={handleToggleIsOpenCollapse}
+                />
+              )}
               <FontAwesomeIcon
-                icon={faChevronUp}
-                className={styles['upload-notification__chevron']}
+                icon={faTimes}
+                className={styles['upload-notification__times']}
+                onClick={handleToggleShowCollapse}
                 role='button'
-                onClick={handleToggleIsOpenCollapse}
               />
-            ) : (
-              <FontAwesomeIcon
-                icon={faChevronDown}
-                className={styles['upload-notification__chevron']}
-                role='button'
-                onClick={handleToggleIsOpenCollapse}
-              />
-            )}
-            <FontAwesomeIcon
-              icon={faTimes}
-              className={styles['upload-notification__times']}
-              onClick={handleToggleShowCollapse}
-              role='button'
-            />
-          </CardHeader>
-          <Collapse
-            cssModule={getBs()}
-            isOpen={isOpenCollapse}
-            className={styles['upload-notification__collapse']}
-          >
-            <div className={styles['upload-notification__divider']}></div>
-            {fileListRef.current &&
-              Object.values(fileListRef.current).map((item, index) => {
-                if (!progress[`${item.name}_${index}`]) {
-                  const progresskey = Object.keys(progress).find((x) =>
-                    x.startsWith(item.name)
-                  );
-                  const splitedkey = progresskey?.split('_');
-                  const numberIndex = splitedkey
-                    ? parseInt(splitedkey[splitedkey?.length - 1])
-                    : 1;
-                  index = numberIndex;
-                }
-                return (
-                  <Alert
-                    color='light'
-                    style={{
-                      backgroundColor: progress[`${item.name}_${index}`]
-                        ?.hasError
-                        ? '#FFF0F0'
-                        : progress[`${item.name}_${index}`]?.percent >= 100 &&
-                          progress[`${item.name}_${index}`]?.completeSuccess
-                        ? '#EBF8F2'
-                        : '',
-                      borderColor: '#f2f2f2'
-                    }}
-                    className={`${utilStyles['d-flex']} ${utilStyles['justify-content-between']} ${styles['upload-notification__alert']}`}
-                  >
-                    <div
-                      className={classnames(
-                        utilStyles['d-flex'],
-                        getBs()['align-items-center']
-                      )}
+            </CardHeader>
+            <Collapse
+              cssModule={getBs()}
+              isOpen={isOpenCollapse}
+              className={styles['upload-notification__collapse']}
+            >
+              <div className={styles['upload-notification__divider']}></div>
+              {fileListRef.current &&
+                Object.values(fileListRef.current).map((item, index) => {
+                  if (!progress[`${item.name}_${index}`]) {
+                    const progresskey = Object.keys(progress).find((x) =>
+                      x.startsWith(item.name)
+                    );
+                    const splitedkey = progresskey?.split('_');
+                    const numberIndex = splitedkey
+                      ? parseInt(splitedkey[splitedkey?.length - 1])
+                      : 1;
+                    index = numberIndex;
+                  }
+                  return (
+                    <Alert
+                      color='light'
+                      style={{
+                        backgroundColor: progress[`${item.name}_${index}`]
+                          ?.hasError
+                          ? '#FFF0F0'
+                          : progress[`${item.name}_${index}`]?.percent >= 100 &&
+                            progress[`${item.name}_${index}`]?.completeSuccess
+                          ? '#EBF8F2'
+                          : '',
+                        borderColor: '#f2f2f2'
+                      }}
+                      className={`${utilStyles['d-flex']} ${utilStyles['justify-content-between']} ${styles['upload-notification__alert']}`}
                     >
-                      {progress[`${item.name}_${index}`]?.hasError ? (
-                        <FontAwesomeIcon
-                          title={progress[`${item.name}_${index}`]?.message}
-                          icon={faExclamationTriangle}
-                          style={{ color: '#e4a400', height: '22px' }}
-                        />
-                      ) : progress[`${item.name}_${index}`]?.percent >= 100 &&
-                        progress[`${item.name}_${index}`]?.completeSuccess ? (
-                        <IconTick style={{ width: '24px' }} />
-                      ) : (
-                        <div style={{ width: 25, height: 25 }}>
-                          <CircularProgressbar
-                            value={progress[`${item.name}_${index}`]?.percent}
-                            styles={buildStyles({
-                              textSize: '30px',
-                              pathColor: '#000000',
-                              textColor: '#000000'
-                            })}
-                            text={`${
-                              progress[`${item.name}_${index}`]?.percent
-                            } %`}
-                          />
-                        </div>
-                      )}
-                      <DefaultThumbnail
-                        style={{
-                          paddingRight: '8px',
-                          height: '22px',
-                          color: '#737373'
-                        }}
-                        size='1x'
-                        item={{ extension: getExtension(item) }}
-                      />
-                      <span
-                        style={{
-                          paddingRight: '8px',
-                          color: '#737373',
-                          textAlign: 'right',
-                          width: '200px',
-                          wordWrap: 'break-word'
-                        }}
+                      <div
+                        className={classnames(
+                          utilStyles['d-flex'],
+                          getBs()['align-items-center']
+                        )}
                       >
-                        {item.name}
-                      </span>
-                    </div>
-                    <div className={styles['upload-toast__icon-wrapper']}>
-                      {progress[`${item.name}_${index}`]?.showRemoveButton && (
-                        <span
-                          role='button'
-                          onClick={(_) => removeAbort(item.name, index)}
-                        >
+                        {progress[`${item.name}_${index}`]?.hasError ? (
                           <FontAwesomeIcon
-                            icon={faTimes}
-                            style={{
-                              height: '14px'
-                            }}
+                            title={progress[`${item.name}_${index}`]?.message}
+                            icon={faExclamationTriangle}
+                            style={{ color: '#e4a400', height: '22px' }}
                           />
+                        ) : progress[`${item.name}_${index}`]?.percent >= 100 &&
+                          progress[`${item.name}_${index}`]?.completeSuccess ? (
+                          <IconTick style={{ width: '24px' }} />
+                        ) : (
+                          <div style={{ width: 25, height: 25 }}>
+                            <CircularProgressbar
+                              value={progress[`${item.name}_${index}`]?.percent}
+                              styles={buildStyles({
+                                textSize: '30px',
+                                pathColor: '#000000',
+                                textColor: '#000000'
+                              })}
+                              text={`${
+                                progress[`${item.name}_${index}`]?.percent
+                              } %`}
+                            />
+                          </div>
+                        )}
+                        <DefaultThumbnail
+                          style={{
+                            paddingRight: '8px',
+                            height: '22px',
+                            color: '#737373'
+                          }}
+                          size='1x'
+                          item={{ extension: getExtension(item) }}
+                        />
+                        <span
+                          style={{
+                            paddingRight: '8px',
+                            color: '#737373',
+                            textAlign: 'right',
+                            width: '200px',
+                            wordWrap: 'break-word'
+                          }}
+                        >
+                          {item.name}
                         </span>
-                      )}
-                    </div>
-                  </Alert>
-                );
-              })}
-          </Collapse>
-        </Card>
-      )}
+                      </div>
+                      <div className={styles['upload-toast__icon-wrapper']}>
+                        {progress[`${item.name}_${index}`]
+                          ?.showRemoveButton && (
+                          <span
+                            role='button'
+                            onClick={(_) => removeAbort(item.name, index)}
+                          >
+                            <FontAwesomeIcon
+                              icon={faTimes}
+                              style={{
+                                height: '14px'
+                              }}
+                            />
+                          </span>
+                        )}
+                      </div>
+                    </Alert>
+                  );
+                })}
+            </Collapse>
+          </Card>,
+          document.body
+        )}
     </>
   );
 };
+
+
+
 
 export default FilesDragAndDrop;
