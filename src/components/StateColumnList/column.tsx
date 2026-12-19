@@ -327,7 +327,7 @@ const Column: React.FunctionComponent<IProps> = ({
                       )}
                       {isStreamed(item) && (
                         <IconStream
-                          color='#6184ff'
+                          
                           style={{ width: '16px', height: '16px' }}
                         />
                       )}
